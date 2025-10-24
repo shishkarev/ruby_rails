@@ -1,0 +1,25 @@
+<h1>Текущая сессия</h1>
+<p id="notice"><%= notice %></p>
+
+<% if session[:login] %>
+    <p><strong>Имя:</strong> <%= session[:login] %></p>
+    <p><strong>Баланс:</strong> <%= session[:balance] %> руб.</p>
+    <p>
+        <%= form_with(url: login_path, method: :delete) do %>
+            <%= submit_tag("Выйти") %>
+        <% end %>
+    </p>
+<% else %>
+    <%= form_with(url: login_path) do %>
+        <%= label_tag(:login, "Имя") %>
+        <%= text_field_tag(:login) %>
+        
+        <%= label_tag(:password, "Пароль") %>
+        <%= password_field_tag(:password) %>
+        
+        <%= label_tag(:balance, "Начальный баланс") %>
+        <%= number_field_tag(:balance, 1000) %>
+        
+        <%= submit_tag("Вход") %>
+    <% end %>
+<% end %>
