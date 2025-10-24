@@ -2,6 +2,7 @@ FROM ruby:3.2.4-alpine3.18
 
 # установка библиотек для работы приложения (сейчас отсутствуют)
 RUN apk add --update --no-cache build-base git vips libpq-dev sqlite-libs tzdata less
+RUN apk add --no-cache bash
 
 ENV APP_PATH=/usr/src
 WORKDIR $APP_PATH
